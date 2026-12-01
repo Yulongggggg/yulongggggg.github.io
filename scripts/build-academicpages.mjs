@@ -107,11 +107,9 @@ await cp(path.join(theme, 'style.css'), path.join(out, 'style.css'));
 await cp(path.join(theme, 'main.js'), path.join(out, 'main.js'));
 await cp(path.join(root, 'site/favicon.svg'), path.join(out, 'favicon.svg'));
 for (const asset of assets) {
-  // The portrait is a PNG stored under a historical .jpeg file name.
-  const source = asset === 'assets/img/yulong-liu-portrait.png' ? 'assets/img/yulong-liu-portrait.jpeg' : asset;
-  await access(path.join(root, source));
+  await access(path.join(root, asset));
   await mkdir(path.dirname(path.join(out, asset)), { recursive: true });
-  await cp(path.join(root, source), path.join(out, asset));
+  await cp(path.join(root, asset), path.join(out, asset));
 }
 for (const p of papers.filter(p => p.pdfFile)) {
   await mkdir(path.dirname(path.join(out, p.pdfFile)), { recursive: true });

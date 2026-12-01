@@ -59,8 +59,7 @@ for (const asset of assets) {
 }
 // The CV used to be published as Yulong_CV2026_V2.pdf; keep that URL working for links already shared.
 await cp(path.join(root, 'assets/pdf/Yulong_Liu_CV.pdf'), path.join(out, 'assets/pdf/Yulong_CV2026_V2.pdf'));
-// This existing portrait is a PNG with a historical .jpeg filename.
-await cp(path.join(root, 'assets/img/yulong-liu-portrait.jpeg'), path.join(out, 'assets/img/yulong-liu-portrait.png'));
+await cp(path.join(root, 'assets/img/yulong-liu-portrait.jpg'), path.join(out, 'assets/img/yulong-liu-portrait.jpg'));
 await writeFile(path.join(out, '.nojekyll'), '');
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${origin}/</loc></url></urlset>\n`);
