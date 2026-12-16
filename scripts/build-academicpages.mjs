@@ -107,7 +107,7 @@ ${rows.map(p => `  <li>${authorsHtml(p)}. “${escape(p.title)}”. <em>${escape
 const newsItems = (await read('pages/news-items.html')).trim().split('\n').filter(Boolean);
 // Media: coverage of the research (university pages, news stories, Empire AI) from site/media.json, newest first.
 // Each item has date (YYYY-MM), outlet, title and url, and optionally summary and image (a path under assets/).
-// While the file is empty, the page says that coverage will be listed there.
+// While the file is empty, the page shows only its heading.
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const media = JSON.parse(await readFile(path.join(root, 'site/media.json'), 'utf8'));
 for (const m of media) {
@@ -115,7 +115,7 @@ for (const m of media) {
     throw new Error(`Invalid item in site/media.json: ${JSON.stringify(m)}`);
   }
 }
-const mediaHtml = !media.length ? '<p>Coverage of my research by universities, news outlets and Empire AI will be listed here.</p>' : `<ul class="media-list">
+const mediaHtml = !media.length ? '' : `<ul class="media-list">
 ${[...media].sort((a, b) => b.date.localeCompare(a.date)).map(m => {
   const [year, month] = m.date.split('-');
   const image = m.image ? `<a class="media-thumb" href="${escape(m.url)}" tabindex="-1" aria-hidden="true"><img src="/${escape(m.image)}" alt="" loading="lazy"></a>` : '';
