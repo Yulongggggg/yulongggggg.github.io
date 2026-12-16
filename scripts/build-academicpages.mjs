@@ -107,7 +107,7 @@ ${rows.map(p => `  <li>${authorsHtml(p)}. “${escape(p.title)}”. <em>${escape
 const newsItems = (await read('pages/news-items.html')).trim().split('\n').filter(Boolean);
 // Media: coverage of the research (university pages, news stories, Empire AI) from site/media.json, newest first.
 // Each item has date (YYYY-MM), outlet, title and url, and optionally summary and image (a path under assets/).
-// The page and its navigation link appear only once the file lists at least one item.
+// While the file is empty, the page says that coverage will be listed there.
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const media = JSON.parse(await readFile(path.join(root, 'site/media.json'), 'utf8'));
 for (const m of media) {
@@ -115,7 +115,7 @@ for (const m of media) {
     throw new Error(`Invalid item in site/media.json: ${JSON.stringify(m)}`);
   }
 }
-const mediaHtml = `<ul class="media-list">
+const mediaHtml = !media.length ? '<p>Coverage of my research by universities, news outlets and Empire AI will be listed here.</p>' : `<ul class="media-list">
 ${[...media].sort((a, b) => b.date.localeCompare(a.date)).map(m => {
   const [year, month] = m.date.split('-');
   const image = m.image ? `<a class="media-thumb" href="${escape(m.url)}" tabindex="-1" aria-hidden="true"><img src="/${escape(m.image)}" alt="" loading="lazy"></a>` : '';
@@ -131,7 +131,7 @@ const pages = [
   { route: '/talks/', nav: 'Talks', title: 'Talks', heading: 'Talks and Presentations', file: 'pages/talks.html' },
   { route: '/awards/', nav: 'Awards & Service', title: 'Awards and Service', heading: 'Awards, Research Support, and Service', file: 'pages/awards.html' },
   { route: '/news/', nav: 'News', title: 'News', heading: 'News', file: 'pages/news.html' },
-  ...(media.length ? [{ route: '/media/', nav: 'Media', title: 'Media', heading: 'In the Media', html: mediaHtml }] : []),
+  { route: '/media/', nav: 'Media', title: 'Media', heading: 'In the Media', html: mediaHtml },
 ];
 const layout = await read('layout.html');
 const versionOf = async file => createHash('sha256').update(await readFile(path.join(theme, file))).digest('hex').slice(0, 12);
