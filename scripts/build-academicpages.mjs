@@ -21,7 +21,7 @@ const linksHtml = links => links.map(l => `<a href="${escape(l.url)}">[${escape(
 const extraLinks = { belief: [{ label: 'Code', url: 'https://github.com/HaningZS/Bayesian-Belief-Tracking' }] };
 const summaries = {
   bilayer: 'A physics-informed neural network surrogate for stress and displacement around pressurized cavities in homogeneous and bilayered elastic media. It combines the governing equations with finite-element data and runs up to 160 times faster than finite-element simulation.',
-  microtunnelling: 'Harvester ants widen their tunnels in several passes. Finite-element simulations compare the plastic zone and the excavation force, torque and energy of single-pass and five-stage excavation of small unsupported tunnels in moist sand.',
+  microtunnelling: 'Harvester ants dig a narrow tunnel first and then widen it in several passes. This study tests whether such staged excavation helps microtunnelling. 2D finite-element simulations of 10 cm unsupported tunnels in moist sand, over 648 combinations of soil parameters and depth-to-diameter ratios (D/d), compare five-stage excavation with a single pass. Fractal dimensions and Minkowski functionals show that staged excavation produces more complex, fragmented plastic zones, while stress redistributes and arches around the tunnel face. Stresses from the simulations give the jacking force, face torque and energy needed to excavate the tunnel. In low-cohesion sand (c′ = 1 kPa), staged excavation reduces the excavation energy by 37% on average at D/d = 6 and by 53% at D/d = 10, with similar savings in jacking force (34% and 50%) and face torque (40% and 56%).',
   belief: 'Sequential Bayesian Belief Tracking updates, during generation, the probability that a long reasoning trace will end in a correct answer. Scalar scores mainly improve calibration, while structure-aware prefix signals are needed to improve ranking.',
 };
 const areas = [
@@ -48,6 +48,16 @@ const galleries = {
     [
       { figure: 'microtunnelling-ants', width: 1100, height: 712, label: 'Concept.', caption: 'Harvester ants first dig a narrow tunnel and then widen it in several passes (Fig. 1).', alt: 'Schematic of sequential excavation by harvester ants: a narrow tunnel is dug first and then widened in several passes' },
       { figure: 'microtunnelling-plastic', width: 1100, height: 556, label: 'Simulation.', caption: 'Plastic zone around the tunnel after single-pass and staged excavation, from finite-element simulations (Fig. 8).', alt: 'Contours of plastic shear strain around the tunnel: a smooth crescent-shaped plastic zone after single-pass excavation and a fragmented one after staged excavation' },
+    ],
+    [
+      { figure: 'microtunnelling-stress', width: 1100, height: 346, label: 'Stress redistribution.', caption: 'Radial stress at the tunnel face at the start of each of the five excavation stages. Each pass cuts soil that earlier passes have already unloaded; Stage 1 is also the stress faced by single-pass excavation (Fig. 12).', alt: 'Five half-disc contour plots of radial stress at the tunnel face, one per excavation stage; the stress drops from about 15 kPa at stage 1 to near zero at stage 5' },
+    ],
+    [
+      { figure: 'microtunnelling-wall', width: 1100, height: 890, label: 'Stress on the cavity wall.', caption: 'Radial stress along the outline to be excavated, before single-pass excavation and before each stage of staged excavation: later stages cut through soil at much lower stress (Fig. 13).', alt: 'Radial stress along the arc length of the excavation outline: up to 16 kPa before single-pass excavation, and below 5 kPa before stages 2 to 5 of staged excavation' },
+      { figure: 'microtunnelling-energy', width: 1100, height: 807, label: 'Energy savings.', caption: 'Excavation energy of staged versus single-pass excavation for each case, grouped by apparent cohesion c′ and depth-to-diameter ratio D/d. Points below the dotted line are cases where staged excavation needs less energy (Fig. 31).', alt: 'Scatter plots of staged versus single-pass excavation energy; low-cohesion cases at D/d = 6 and 10 fall well below the equivalence line' },
+    ],
+    [
+      { figure: 'microtunnelling-effort', width: 1100, height: 302, label: 'Excavation effort.', caption: 'Distributions of the total jacking force, face torque and energy demand over all simulated cases: staged excavation shifts all three toward lower values (Fig. 27).', alt: 'Probability density curves of total jacking force, face torque and energy demand for single-pass and staged excavation; the staged curves have more weight at low values' },
     ],
   ],
 };
