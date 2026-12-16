@@ -30,7 +30,7 @@ const areas = [
     figure: 'digital-twin-forecast',
     alt: 'Digital twin forecast compared with simulation',
   } },
-  { id: 'rock-mechanics', title: 'Physics-Informed Rock Mechanics', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
+  { id: 'rock-mechanics', title: 'Physics-Informed Neural Networks for Mechanical Problems', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
   { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine'], ['belief', null]] },
   { id: 'geomechanics', title: 'Bio-Inspired Computational Mechanics', projects: [['microtunnelling', null]] },
 ];
