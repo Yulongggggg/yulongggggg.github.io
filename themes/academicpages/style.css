@@ -113,6 +113,7 @@ button { font: inherit; }
 .project-meta { margin: 0 0 .6em; }
 .project-row { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 40px; align-items: start; padding: 12px 0; }
 .project-figure { display: block; cursor: zoom-in; }
+.project-figures { display: grid; gap: 14px; }
 .project-figure img { width: 100%; border: 1px solid #e3e6e8; border-radius: 4px; background: #fff; }
 .project-figure--page img { max-width: 230px; }
 .project-box { padding: 18px 20px; border-radius: 10px; background: var(--sky); }

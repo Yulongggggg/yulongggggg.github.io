@@ -1,5 +1,31 @@
 [
   {
+    "id": "geouno",
+    "category": "preprint",
+    "selected": true,
+    "title": "Joint Neural Operator for Efficient Geothermal Forecasting and Inference under Uncertainty",
+    "authors": "Yulong Liu, Jonah Botvinick-Greenhouse, Yunan Yang, Chloé Arson",
+    "venue": "In preparation for Nature Communications",
+    "image": "assets/img/research/geouno-geothermal-thumb.webp",
+    "alt": "GeoUNO overview: a geothermal reservoir with injection and production wells, the joint temperature–pressure neural operator, and its use for forecasting, well design and permeability inference",
+    "tags": [
+      "Geothermal reservoirs",
+      "Neural operators",
+      "CO₂ storage"
+    ],
+    "summary": "GeoUNO is a joint neural operator that predicts cooling and pressure change in geothermal reservoirs: a shared encoder feeds separate temperature and pressure decoders, each built on 512 POD modes. A single differentiable model links ten-year ensemble forecasts to well design and to permeability inference from sparse observations. A separately trained GeoUNO forecasts gas saturation and pressure build-up for CO₂ storage.",
+    "links": [
+      {
+        "label": "Code",
+        "url": "https://github.com/Yulongggggg/AVF_geothermal"
+      }
+    ],
+    "imageType": "figure",
+    "imageWidth": 1100,
+    "imageHeight": 829,
+    "imageSource": "https://github.com/Yulongggggg/AVF_geothermal/blob/release-v1.0.0/docs/images/fig1.png"
+  },
+  {
     "id": "pinn",
     "category": "journal",
     "selected": true,

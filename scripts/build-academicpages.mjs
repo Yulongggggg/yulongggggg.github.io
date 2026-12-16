@@ -25,25 +25,35 @@ const summaries = {
   belief: 'Sequential Bayesian Belief Tracking updates, during generation, the probability that a long reasoning trace will end in a correct answer. Scalar scores mainly improve calibration, while structure-aware prefix signals are needed to improve ranking.',
 };
 const areas = [
-  { id: 'geothermal', title: 'Scientific AI for Geothermal Energy', projects: [['operator', 'geothermal-operator']] },
+  { id: 'geothermal', title: 'Scientific AI for Geothermal Energy', projects: [['geouno', ['geouno-geothermal', 'geouno-co2']], ['operator', 'geothermal-operator']] },
   { id: 'rock-mechanics', title: 'Physics-Informed Rock Mechanics', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
   { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine'], ['belief', null]] },
   { id: 'geomechanics', title: 'Computational Geomechanics', projects: [['microtunnelling', 'microtunnelling']] },
 ];
 const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf']);
-function projectHtml(id, figure) {
-  const p = byId[id];
-  if (!p) throw new Error(`Unknown paper id in research page: ${id}`);
+// Alt text for research figures beyond each paper's main image (a project may show several figures).
+const figureAlts = {
+  'geouno-co2': 'CO₂ storage forecasts for four test cases: spatial inputs, active layers, and reference, GeoUNO and difference maps of gas saturation and pressure build-up',
+};
+function figureHtml(p, figure, index) {
   const full = figure ? `assets/img/research/${figure}.webp` : p.image;
   const thumb = figure ? `assets/img/research/${figure}-thumb.webp` : p.image;
   assets.add(full); assets.add(thumb);
+  const alt = index ? figureAlts[figure] : p.alt;
+  if (!alt) throw new Error(`Missing alt text for research figure: ${figure}`);
+  return `<a class="project-figure${figure ? '' : ' project-figure--page'}" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(p.title)}"><img src="/${thumb}" alt="${escape(alt)}" loading="lazy"${figure ? '' : ` width="${p.imageWidth}" height="${p.imageHeight}"`}></a>`;
+}
+function projectHtml(id, figure) {
+  const p = byId[id];
+  if (!p) throw new Error(`Unknown paper id in research page: ${id}`);
   const summary = p.summary || summaries[id];
   if (!summary) throw new Error(`Missing research summary: ${id}`);
+  const figures = Array.isArray(figure) ? `<div class="project-figures">${figure.map((f, i) => figureHtml(p, f, i)).join('')}</div>` : figureHtml(p, figure, 0);
   return `<article class="project">
   <h3>${escape(p.title)}</h3>
   <p class="project-meta">${authorsHtml(p)}. <em>${escape(p.venue)}</em>.</p>
   <div class="project-row">
-    <a class="project-figure${figure ? '' : ' project-figure--page'}" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(p.title)}"><img src="/${thumb}" alt="${escape(p.alt)}" loading="lazy"${figure ? '' : ` width="${p.imageWidth}" height="${p.imageHeight}"`}></a>
+    ${figures}
     <div class="project-box"><p>${escape(summary)}</p><div class="project-links">${linksHtml([...p.links, ...(extraLinks[id] || [])])}</div></div>
   </div>
 </article>`;
@@ -53,7 +63,7 @@ const research = `<p>This page gives an overview of my research in scientific AI
 ${areas.map(a => `<h2 class="research-area" id="${a.id}">${escape(a.title)}</h2>\n${a.projects.map(([id, fig]) => projectHtml(id, fig)).join('\n<hr class="project-sep">\n')}`).join('\n')}`;
 
 // Publications page.
-const pubGroups = [['Refereed Journal Articles', 'journal'], ['Conference Proceedings', 'conference'], ['Preprints', 'preprint']];
+const pubGroups = [['Refereed Journal Articles', 'journal'], ['Conference Proceedings', 'conference'], ['Preprints and Manuscripts', 'preprint']];
 const publications = pubGroups.map(([title, category]) => {
   const rows = papers.filter(p => p.category === category);
   return `<h2 class="pub-heading">${title}</h2>
