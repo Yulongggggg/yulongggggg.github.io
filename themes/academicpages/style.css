@@ -98,6 +98,9 @@ button { font: inherit; }
 .carousel-slide.active { display: block; }
 .carousel-media { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 7; padding: 12px; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 3px 12px rgba(31, 78, 121, .16); cursor: zoom-in; }
 .carousel-media img { width: 100%; height: 100%; object-fit: contain; }
+.carousel-media--pair { gap: 14px; }
+.carousel-media--pair a { display: block; height: 100%; }
+.carousel-media--pair img { width: auto; height: 100%; }
 .carousel-caption { margin: .55em 0 0; color: var(--ink); font-size: .9em; line-height: 1.4; }
 .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: .7em; margin-top: .55em; }
 .carousel-button { width: 2.25em; height: 2.25em; padding: 0; border: 1px solid var(--navy); border-radius: 50%; background: #fff; color: var(--navy); line-height: 1; cursor: pointer; }
@@ -113,14 +116,16 @@ button { font: inherit; }
 .project-meta { margin: 0 0 .6em; }
 .project-row { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 40px; align-items: start; padding: 12px 0; }
 .project-figure { display: block; cursor: zoom-in; }
-.project-figures { display: grid; gap: 14px; }
+.project-gallery { display: grid; grid-template-columns: var(--cols, 1fr 1fr); gap: 18px; align-items: start; margin: 10px 0 16px; }
+.project-gallery figure { margin: 0; }
+.project-gallery figcaption { margin-top: .45em; color: var(--ink); font-size: .82em; line-height: 1.4; }
 .project-figure img { width: 100%; border: 1px solid #e3e6e8; border-radius: 4px; background: #fff; }
 .project-figure--page img { max-width: 230px; }
 .project-box { padding: 18px 20px; border-radius: 10px; background: var(--sky); }
 .project-box p { margin: 0 0 1em; font-size: .92em; line-height: 1.5; }
 .project-links { display: flex; flex-wrap: wrap; gap: 0 .6em; }
 .project-sep { margin: 1.25em 0; border: 0; border-top: 1px solid #e8e8e8; }
-@media (max-width: 767px) { .project-row { grid-template-columns: minmax(0, 1fr); gap: 16px; } .project-figure--page img { max-width: 200px; } }
+@media (max-width: 767px) { .project-gallery { grid-template-columns: minmax(0, 1fr); } .project-row { grid-template-columns: minmax(0, 1fr); gap: 16px; } .project-figure--page img { max-width: 200px; } }
 
 /* Publications, talks, awards, news */
 .pub-heading { margin: 1.6em 0 .6em; font-size: 1em; }

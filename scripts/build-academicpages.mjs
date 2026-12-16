@@ -25,36 +25,51 @@ const summaries = {
   belief: 'Sequential Bayesian Belief Tracking updates, during generation, the probability that a long reasoning trace will end in a correct answer. Scalar scores mainly improve calibration, while structure-aware prefix signals are needed to improve ranking.',
 };
 const areas = [
-  { id: 'geothermal', title: 'Scientific AI for Geothermal Energy', projects: [['geouno', ['geouno-geothermal', 'geouno-co2']], ['operator', 'geothermal-operator']] },
+  { id: 'geothermal', title: 'Geothermal Energy and Multiphase Flow', projects: [['geouno', null], ['operator', 'geothermal-operator']] },
   { id: 'rock-mechanics', title: 'Physics-Informed Rock Mechanics', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
   { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine'], ['belief', null]] },
   { id: 'geomechanics', title: 'Computational Geomechanics', projects: [['microtunnelling', 'microtunnelling']] },
 ];
 const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf']);
-// Alt text for research figures beyond each paper's main image (a project may show several figures).
-const figureAlts = {
-  'geouno-co2': 'CO₂ storage forecasts for four test cases: spatial inputs, active layers, and reference, GeoUNO and difference maps of gas saturation and pressure build-up',
+// Projects that show several whole figures side by side, scaled to the same height, above the summary box.
+// width and height are the thumbnail's pixel size.
+const galleries = {
+  geouno: [
+    { figure: 'geouno-geothermal', width: 1100, height: 829, caption: 'Geothermal reservoirs: the joint operator and its use for forecasting, well design and permeability inference (Fig. 1).' },
+    { figure: 'geouno-co2', width: 1100, height: 1268, caption: 'CO₂ storage: gas saturation and pressure build-up for four test cases (Supplementary Fig. 12).', alt: 'CO₂ storage forecasts for four test cases: spatial inputs, active layers, and reference, GeoUNO and difference maps of gas saturation and pressure build-up' },
+  ],
 };
-function figureHtml(p, figure, index) {
-  const full = figure ? `assets/img/research/${figure}.webp` : p.image;
-  const thumb = figure ? `assets/img/research/${figure}-thumb.webp` : p.image;
-  assets.add(full); assets.add(thumb);
-  const alt = index ? figureAlts[figure] : p.alt;
-  if (!alt) throw new Error(`Missing alt text for research figure: ${figure}`);
-  return `<a class="project-figure${figure ? '' : ' project-figure--page'}" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(p.title)}"><img src="/${thumb}" alt="${escape(alt)}" loading="lazy"${figure ? '' : ` width="${p.imageWidth}" height="${p.imageHeight}"`}></a>`;
+function galleryHtml(p, items) {
+  const cols = items.map(f => `${(f.width / f.height).toFixed(3)}fr`).join(' ');
+  const figures = items.map(f => {
+    const full = `assets/img/research/${f.figure}.webp`;
+    const thumb = `assets/img/research/${f.figure}-thumb.webp`;
+    assets.add(full); assets.add(thumb);
+    return `<figure><a class="project-figure" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(f.caption)}"><img src="/${thumb}" alt="${escape(f.alt || p.alt)}" loading="lazy" width="${f.width}" height="${f.height}"></a><figcaption>${escape(f.caption)}</figcaption></figure>`;
+  }).join('');
+  return `<div class="project-gallery" style="--cols: ${cols}">${figures}</div>`;
 }
 function projectHtml(id, figure) {
   const p = byId[id];
   if (!p) throw new Error(`Unknown paper id in research page: ${id}`);
   const summary = p.summary || summaries[id];
   if (!summary) throw new Error(`Missing research summary: ${id}`);
-  const figures = Array.isArray(figure) ? `<div class="project-figures">${figure.map((f, i) => figureHtml(p, f, i)).join('')}</div>` : figureHtml(p, figure, 0);
+  const head = `<h3>${escape(p.title)}</h3>
+  <p class="project-meta">${authorsHtml(p)}. <em>${escape(p.venue)}</em>.</p>`;
+  const box = `<div class="project-box"><p>${escape(summary)}</p><div class="project-links">${linksHtml([...p.links, ...(extraLinks[id] || [])])}</div></div>`;
+  if (galleries[id]) return `<article class="project">
+  ${head}
+  ${galleryHtml(p, galleries[id])}
+  ${box}
+</article>`;
+  const full = figure ? `assets/img/research/${figure}.webp` : p.image;
+  const thumb = figure ? `assets/img/research/${figure}-thumb.webp` : p.image;
+  assets.add(full); assets.add(thumb);
   return `<article class="project">
-  <h3>${escape(p.title)}</h3>
-  <p class="project-meta">${authorsHtml(p)}. <em>${escape(p.venue)}</em>.</p>
+  ${head}
   <div class="project-row">
-    ${figures}
-    <div class="project-box"><p>${escape(summary)}</p><div class="project-links">${linksHtml([...p.links, ...(extraLinks[id] || [])])}</div></div>
+    <a class="project-figure${figure ? '' : ' project-figure--page'}" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(p.title)}"><img src="/${thumb}" alt="${escape(p.alt)}" loading="lazy"${figure ? '' : ` width="${p.imageWidth}" height="${p.imageHeight}"`}></a>
+    ${box}
   </div>
 </article>`;
 }
