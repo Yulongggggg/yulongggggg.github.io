@@ -40,8 +40,6 @@ button { font: inherit; }
 @media (min-width: 768px) { .nav-links a { margin-right: 1.4rem; } }
 .nav-links a::before { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--link-hover); transform: scaleX(0); transition: transform .3s ease; }
 .nav-links a:hover::before, .nav-links a[aria-current="page"]::before { transform: scaleX(1); }
-.nav-toggle { display: none; margin-left: auto; padding: 7px 9px; border: 0; border-radius: 4px; background: #7a8288; cursor: pointer; }
-.nav-toggle span { display: block; width: 20px; height: 2px; margin: 4px 0; background: #fff; }
 
 /* Page grid: sidebar (2 of 12) and content (10 of 12) */
 .page-wrap { max-width: 1280px; margin: 2em auto 0; padding: 0 1em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5em; }
@@ -169,14 +167,14 @@ button { font: inherit; }
 .dialog-close { position: absolute; top: 8px; right: 12px; padding: 3px 10px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; font-size: 14px; cursor: pointer; }
 body:has(dialog[open]) { overflow: hidden; }
 
-/* Small screens: collapsible navigation */
+/* Small screens: every section stays visible as a row of buttons under the name */
 @media (max-width: 767px) {
-  .nav-toggle { display: block; }
-  .nav-links { display: none; flex-basis: 100%; flex-direction: column; padding-top: .4em; }
-  .nav-links.is-open { display: flex; }
-  .nav-links a { margin: 0; padding: .45rem 0; }
+  .masthead__inner { padding: .7em 1em .9em; }
+  .site-title { flex-basis: 100%; padding: .2rem 0 .6rem; font-size: 1.15em; }
+  .nav-links { gap: 7px 6px; }
+  .nav-links a { margin: 0; padding: .45rem .7rem; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; font-size: .92em; line-height: 1.3; }
   .nav-links a::before { display: none; }
-  .nav-links a[aria-current="page"] { color: var(--link-hover); font-weight: 600; }
+  .nav-links a[aria-current="page"] { border-color: var(--navy); background: var(--navy); color: #fff; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav-links a::before, .section-nav a { transition: none; } }
 @media print { .masthead, .sidebar, .page__footer, .figure-dialog, .carousel-controls { display: none; } .page-wrap { display: block; } }

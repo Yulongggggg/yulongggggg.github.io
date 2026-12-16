@@ -1,12 +1,3 @@
-// Small-screen navigation
-const toggle = document.querySelector('.nav-toggle');
-const nav = document.querySelector('.nav-links');
-toggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('is-open');
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-});
-
 // Figure viewer: links marked data-figure open their image in a dialog
 const dialog = document.querySelector('.figure-dialog');
 const dialogImage = dialog.querySelector('img');
