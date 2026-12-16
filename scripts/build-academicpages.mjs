@@ -47,7 +47,7 @@ const galleries = {
   microtunnelling: [
     [
       { figure: 'microtunnelling-ants', width: 1100, height: 712, label: 'Concept.', caption: 'Harvester ants first dig a narrow tunnel and then widen it in several passes (Fig. 1).', alt: 'Schematic of sequential excavation by harvester ants: a narrow tunnel is dug first and then widened in several passes' },
-      { figure: 'microtunnelling-fem', width: 1100, height: 661, label: 'Simulation.', caption: 'Finite-element excavation models in 3D and 2D, with plastic shear strain around the tunnel (Fig. 4).', alt: 'Finite-element tunnel excavation in 3D and 2D: boundary conditions and contours of plastic shear strain around the tunnel after full deconfinement' },
+      { figure: 'microtunnelling-plastic', width: 1100, height: 556, label: 'Simulation.', caption: 'Plastic zone around the tunnel after single-pass and staged excavation, from finite-element simulations (Fig. 8).', alt: 'Contours of plastic shear strain around the tunnel: a smooth crescent-shaped plastic zone after single-pass excavation and a fragmented one after staged excavation' },
     ],
   ],
 };
