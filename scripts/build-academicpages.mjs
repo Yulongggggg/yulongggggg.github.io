@@ -28,7 +28,7 @@ const areas = [
   { id: 'geothermal', title: 'Neural Operators for Geothermal Energy and Multiphase Flow', projects: [['geouno', null], ['operator', 'geothermal-operator']] },
   { id: 'rock-mechanics', title: 'Physics-Informed Rock Mechanics', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
   { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine'], ['belief', null]] },
-  { id: 'geomechanics', title: 'Computational Geomechanics', projects: [['microtunnelling', null]] },
+  { id: 'geomechanics', title: 'Bio-Inspired Computational Mechanics', projects: [['microtunnelling', null]] },
 ];
 const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf']);
 // Projects that show several whole figures above the summary box, in rows; the figures in a row are
