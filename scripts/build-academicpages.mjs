@@ -28,7 +28,7 @@ const areas = [
   { id: 'geothermal', title: 'Geothermal Energy and Multiphase Flow', projects: [['geouno', null], ['operator', 'geothermal-operator']] },
   { id: 'rock-mechanics', title: 'Physics-Informed Rock Mechanics', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
   { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine'], ['belief', null]] },
-  { id: 'geomechanics', title: 'Computational Geomechanics', projects: [['microtunnelling', 'microtunnelling']] },
+  { id: 'geomechanics', title: 'Computational Geomechanics', projects: [['microtunnelling', null]] },
 ];
 const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf']);
 // Projects that show several whole figures above the summary box, in rows; the figures in a row are
@@ -42,6 +42,12 @@ const galleries = {
     [
       { figure: 'geouno-inverse', width: 1100, height: 916, label: 'Inverse problem.', caption: 'Permeability, temperature and pressure inferred from sparse monitoring data with MAP, ES-MDA and NUTS, compared with the finite-element truth (Fig. 5).', alt: 'Permeability inference for one reservoir: geologic and conditioned priors, MAP, ES-MDA and NUTS estimates of permeability, temperature and pressure compared with the finite-element truth, with error ratios, computation times and errors after one to four years of monitoring across 24 reservoirs' },
       { figure: 'geouno-co2', width: 1100, height: 1268, label: 'CO₂ storage.', caption: 'Gas saturation and pressure build-up for four test cases (Supplementary Fig. 12).', alt: 'CO₂ storage forecasts for four test cases: spatial inputs, active layers, and reference, GeoUNO and difference maps of gas saturation and pressure build-up' },
+    ],
+  ],
+  microtunnelling: [
+    [
+      { figure: 'microtunnelling-ants', width: 1100, height: 712, label: 'Concept.', caption: 'Harvester ants first dig a narrow tunnel and then widen it in several passes (Fig. 1).', alt: 'Schematic of sequential excavation by harvester ants: a narrow tunnel is dug first and then widened in several passes' },
+      { figure: 'microtunnelling-fem', width: 1100, height: 661, label: 'Simulation.', caption: 'Finite-element excavation models in 3D and 2D, with plastic shear strain around the tunnel (Fig. 4).', alt: 'Finite-element tunnel excavation in 3D and 2D: boundary conditions and contours of plastic shear strain around the tunnel after full deconfinement' },
     ],
   ],
 };
