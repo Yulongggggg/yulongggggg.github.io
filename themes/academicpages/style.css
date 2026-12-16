@@ -167,14 +167,18 @@ button { font: inherit; }
 .dialog-close { position: absolute; top: 8px; right: 12px; padding: 3px 10px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; font-size: 14px; cursor: pointer; }
 body:has(dialog[open]) { overflow: hidden; }
 
-/* Small screens: every section stays visible as a row of buttons under the name */
+/* Small screens: every section stays visible as a grid of tiles, each with an icon above its label */
+@media (min-width: 768px) { .nav-home, .nav-icon, .nav-short { display: none; } }
 @media (max-width: 767px) {
-  .masthead__inner { padding: .7em 1em .9em; }
-  .site-title { flex-basis: 100%; padding: .2rem 0 .6rem; font-size: 1.15em; }
-  .nav-links { gap: 7px 6px; }
-  .nav-links a { margin: 0; padding: .45rem .7rem; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; font-size: .92em; line-height: 1.3; }
+  .masthead__inner { padding: .7em 1em 1em; }
+  .site-title { flex-basis: 100%; padding: .2rem 0 .65rem; font-size: 1.15em; }
+  .nav-links { flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .nav-links a { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 0; padding: 10px 2px 8px; border: 1px solid #cfe3f3; border-radius: 10px; background: var(--sky); color: var(--link); font-size: clamp(11px, 3.3vw, 13px); font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap; }
+  .nav-links a:active { background: #d9ecfa; }
   .nav-links a::before { display: none; }
-  .nav-links a[aria-current="page"] { border-color: var(--navy); background: var(--navy); color: #fff; font-weight: 600; }
+  .nav-links a[aria-current="page"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+  .nav-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-long { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav-links a::before, .section-nav a { transition: none; } }
 @media print { .masthead, .sidebar, .page__footer, .figure-dialog, .carousel-controls { display: none; } .page-wrap { display: block; } }

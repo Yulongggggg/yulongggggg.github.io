@@ -147,6 +147,25 @@ const pages = [
   { route: '/media/', nav: 'Media', title: 'Media', heading: 'In the Media', html: mediaHtml },
 ];
 const layout = await read('layout.html');
+// Phone navigation: each section is a tile with an icon above its label, and a Home tile is added so the
+// eight tiles fill two rows. Larger screens keep the plain text links (the icons and Home tile are hidden there).
+// Icons from Lucide (https://lucide.dev), ISC License: Copyright (c) for portions of Lucide are held by
+// Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+const navIcons = {
+  '/': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', // house
+  '/research/': '<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>', // flask-conical
+  '/publications/': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', // book-open
+  '/cv/': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>', // file-text
+  '/talks/': '<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>', // presentation
+  '/awards/': '<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>', // award
+  '/news/': '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>', // newspaper
+  '/media/': '<rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/>', // tv
+};
+const navShort = { '/awards/': 'Awards' };
+const navItem = (p, page, label) => {
+  const text = navShort[p.route] ? `<span class="nav-long">${escape(label)}</span><span class="nav-short">${escape(navShort[p.route])}</span>` : `<span>${escape(label)}</span>`;
+  return `<a href="${p.route}"${p === page ? ' aria-current="page"' : ''}><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">${navIcons[p.route]}</svg>${text}</a>`;
+};
 const versionOf = async file => createHash('sha256').update(await readFile(path.join(theme, file))).digest('hex').slice(0, 12);
 const cssVersion = await versionOf('style.css');
 const jsVersion = await versionOf('main.js');
@@ -166,7 +185,7 @@ await mkdir(out, { recursive: true });
 for (const page of pages) {
   let content = page.html ?? await read(page.file);
   content = content.replace('{{RECENT_NEWS}}', newsItems.join('\n')).replace('{{ALL_NEWS}}', newsItems.join('\n'));
-  const nav = pages.filter(p => p.nav).map(p => `        <li><a href="${p.route}"${p === page ? ' aria-current="page"' : ''}>${escape(p.nav)}</a></li>`).join('\n');
+  const nav = [`        <li class="nav-home">${navItem(pages[0], page, 'Home')}</li>`, ...pages.filter(p => p.nav).map(p => `        <li>${navItem(p, page, p.nav)}</li>`)].join('\n');
   const html = await versionImages(layout
     .replaceAll('{{TITLE}}', escape(page.route === '/' ? page.title : `${page.title} · Yulong Liu`))
     .replaceAll('{{DESCRIPTION}}', escape(description))
