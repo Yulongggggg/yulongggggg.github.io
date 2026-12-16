@@ -133,6 +133,16 @@ button { font: inherit; }
 .archive-list { margin: 0 0 1.3em; padding-left: 1.3em; }
 .archive-list li { margin-bottom: .75em; line-height: 1.5; }
 .pub-links { white-space: nowrap; }
+.media-list { margin: 0; padding: 0; list-style: none; }
+.media-item { display: flex; gap: 20px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--border-strong); }
+.media-item:first-child { padding-top: 0; }
+.media-thumb { flex: 0 0 180px; }
+.media-thumb img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+.media-text { min-width: 0; }
+.media-meta { margin: 0 0 .2em; color: var(--muted); font-size: .8em; text-transform: uppercase; letter-spacing: .04em; }
+.media-title { margin: 0 0 .35em; font-weight: 600; line-height: 1.35; }
+.media-summary { margin: 0; font-size: .92em; }
+@media (max-width: 767px) { .media-item { flex-direction: column; gap: 10px; } .media-thumb { flex-basis: auto; width: 100%; } }
 .footnote { color: #555; font-size: .8em; }
 
 /* CV */

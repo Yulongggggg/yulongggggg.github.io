@@ -104,6 +104,24 @@ ${rows.map(p => `  <li>${authorsHtml(p)}. “${escape(p.title)}”. <em>${escape
 
 // News: the home page shows every item in a scrollable box; /news/ lists them all.
 const newsItems = (await read('pages/news-items.html')).trim().split('\n').filter(Boolean);
+// Media: coverage of the research (university pages, news stories, Empire AI) from site/media.json, newest first.
+// Each item has date (YYYY-MM), outlet, title and url, and optionally summary and image (a path under assets/).
+// The page and its navigation link appear only once the file lists at least one item.
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const media = JSON.parse(await readFile(path.join(root, 'site/media.json'), 'utf8'));
+for (const m of media) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m.date) || !m.outlet || !m.title || !/^https:\/\//.test(m.url) || (m.image && !m.image.startsWith('assets/'))) {
+    throw new Error(`Invalid item in site/media.json: ${JSON.stringify(m)}`);
+  }
+}
+const mediaHtml = `<ul class="media-list">
+${[...media].sort((a, b) => b.date.localeCompare(a.date)).map(m => {
+  const [year, month] = m.date.split('-');
+  const image = m.image ? `<a class="media-thumb" href="${escape(m.url)}" tabindex="-1" aria-hidden="true"><img src="/${escape(m.image)}" alt="" loading="lazy"></a>` : '';
+  const summary = m.summary ? `<p class="media-summary">${escape(m.summary)}</p>` : '';
+  return `  <li class="media-item">${image}<div class="media-text"><p class="media-meta">${escape(m.outlet)} · ${months[month - 1]} ${year}</p><p class="media-title"><a href="${escape(m.url)}">${escape(m.title)}</a></p>${summary}</div></li>`;
+}).join('\n')}
+</ul>`;
 const pages = [
   { route: '/', nav: null, title: "Yulong Liu's Homepage", heading: null, file: 'pages/home.html' },
   { route: '/research/', nav: 'Research', title: 'Research', heading: 'Research', html: research },
@@ -112,6 +130,7 @@ const pages = [
   { route: '/talks/', nav: 'Talks', title: 'Talks', heading: 'Talks and Presentations', file: 'pages/talks.html' },
   { route: '/awards/', nav: 'Awards & Service', title: 'Awards and Service', heading: 'Awards, Research Support, and Service', file: 'pages/awards.html' },
   { route: '/news/', nav: 'News', title: 'News', heading: 'News', file: 'pages/news.html' },
+  ...(media.length ? [{ route: '/media/', nav: 'Media', title: 'Media', heading: 'In the Media', html: mediaHtml }] : []),
 ];
 const layout = await read('layout.html');
 const versionOf = async file => createHash('sha256').update(await readFile(path.join(theme, file))).digest('hex').slice(0, 12);
