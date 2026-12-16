@@ -3,7 +3,7 @@
     "id": "geouno",
     "category": "preprint",
     "selected": true,
-    "title": "Joint Neural Operator for Efficient Geothermal Forecasting and Inference under Uncertainty",
+    "title": "Joint Operator Learning for Efficient Geothermal Forecasting and Inference under Uncertainty",
     "authors": "Yulong Liu, Jonah Botvinick-Greenhouse, Yunan Yang, Chloé Arson",
     "venue": "In preparation for Nature Communications",
     "image": "assets/img/research/geouno-geothermal-thumb.webp",
