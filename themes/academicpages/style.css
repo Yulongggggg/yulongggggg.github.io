@@ -121,8 +121,10 @@ button { font: inherit; }
 .project-gallery figcaption { margin-top: .45em; color: var(--ink); font-size: .82em; line-height: 1.4; }
 .project-figure img { width: 100%; border: 1px solid #e3e6e8; border-radius: 4px; background: #fff; }
 .project-figure--page img { max-width: 230px; }
+.project-figure--solo { max-width: 640px; margin: 10px auto 16px; }
 .project-box { padding: 18px 20px; border-radius: 10px; background: var(--sky); }
 .project-box p { margin: 0 0 1em; font-size: .92em; line-height: 1.5; }
+.project-box p:last-child { margin-bottom: 0; }
 .project-links { display: flex; flex-wrap: wrap; gap: 0 .6em; }
 .project-sep { margin: 1.25em 0; border: 0; border-top: 1px solid #e8e8e8; }
 @media (max-width: 767px) { .project-gallery { grid-template-columns: minmax(0, 1fr); } .project-row { grid-template-columns: minmax(0, 1fr); gap: 16px; } .project-figure--page img { max-width: 200px; } }

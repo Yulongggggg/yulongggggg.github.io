@@ -26,6 +26,10 @@ const summaries = {
 };
 const areas = [
   { id: 'geothermal', title: 'Neural Operators for Geothermal Energy and Multiphase Flow', projects: [['geouno', null], ['operator', 'geothermal-operator']] },
+  { id: 'digital-twin', title: 'Digital Twins for Geothermal Reservoirs', direction: {
+    figure: 'digital-twin-forecast',
+    alt: 'Digital twin forecast compared with simulation',
+  } },
   { id: 'rock-mechanics', title: 'Physics-Informed Rock Mechanics', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
   { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine'], ['belief', null]] },
   { id: 'geomechanics', title: 'Bio-Inspired Computational Mechanics', projects: [['microtunnelling', null]] },
@@ -65,6 +69,15 @@ function galleryHtml(p, rows) {
     return `<div class="project-gallery" style="--cols: ${cols}">${figures}</div>`;
   }).join('\n  ');
 }
+// A research direction with no published paper yet: one figure on its own, without a title, description or results.
+function directionHtml({ figure, alt }) {
+  const full = `assets/img/research/${figure}.webp`;
+  const thumb = `assets/img/research/${figure}-thumb.webp`;
+  assets.add(full); assets.add(thumb);
+  return `<article class="project">
+  <a class="project-figure project-figure--solo" href="/${full}" data-figure aria-label="Enlarge figure"><img src="/${thumb}" alt="${escape(alt)}" loading="lazy"></a>
+</article>`;
+}
 function projectHtml(id, figure) {
   const p = byId[id];
   if (!p) throw new Error(`Unknown paper id in research page: ${id}`);
@@ -91,7 +104,7 @@ function projectHtml(id, figure) {
 }
 const research = `<p>This page gives an overview of my research in scientific AI, computational geomechanics, and subsurface energy systems. Use the buttons below to jump to projects by their primary focus; select a figure to enlarge it.</p>
 <nav class="section-nav" aria-label="Research sections">${areas.map(a => `<a href="#${a.id}">${escape(a.title)}</a>`).join('')}</nav>
-${areas.map(a => `<h2 class="research-area" id="${a.id}">${escape(a.title)}</h2>\n${a.projects.map(([id, fig]) => projectHtml(id, fig)).join('\n<hr class="project-sep">\n')}`).join('\n')}`;
+${areas.map(a => `<h2 class="research-area" id="${a.id}">${escape(a.title)}</h2>\n${a.direction ? directionHtml(a.direction) : a.projects.map(([id, fig]) => projectHtml(id, fig)).join('\n<hr class="project-sep">\n')}`).join('\n')}`;
 
 // Publications page.
 const pubGroups = [['Refereed Journal Articles', 'journal'], ['Conference Proceedings', 'conference'], ['Preprints and Manuscripts', 'preprint']];
