@@ -30,7 +30,8 @@ const areas = [
   { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine'], ['belief', null]] },
   { id: 'geomechanics', title: 'Bio-Inspired Computational Mechanics', projects: [['microtunnelling', null]] },
 ];
-const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf']);
+// og-cover.jpg is the link-preview image (og:image in layout.html), which no src or href refers to.
+const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf', 'assets/img/og-cover.jpg']);
 // Projects that show several whole figures above the summary box, in rows; the figures in a row are
 // scaled to the same height. width and height are the thumbnail's pixel size.
 const galleries = {
