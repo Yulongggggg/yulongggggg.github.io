@@ -167,17 +167,17 @@ button { font: inherit; }
 .dialog-close { position: absolute; top: 8px; right: 12px; padding: 3px 10px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; font-size: 14px; cursor: pointer; }
 body:has(dialog[open]) { overflow: hidden; }
 
-/* Small screens: every section stays visible as a grid of tiles, each with an icon above its label */
-@media (min-width: 768px) { .nav-home, .nav-icon, .nav-short { display: none; } }
+/* Small screens: all sections stay visible in a navy menu band under the name, two rows of four */
+@media (min-width: 768px) { .nav-home, .nav-short { display: none; } }
 @media (max-width: 767px) {
-  .masthead__inner { padding: .7em 1em 1em; }
-  .site-title { flex-basis: 100%; padding: .2rem 0 .65rem; font-size: 1.15em; }
-  .nav-links { flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .nav-links a { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 0; padding: 10px 2px 8px; border: 1px solid #cfe3f3; border-radius: 10px; background: var(--sky); color: var(--link); font-size: clamp(11px, 3.3vw, 13px); font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap; }
-  .nav-links a:active { background: #d9ecfa; }
-  .nav-links a::before { display: none; }
-  .nav-links a[aria-current="page"] { border-color: var(--navy); background: var(--navy); color: #fff; }
-  .nav-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .masthead { border-bottom: 0; }
+  .masthead__inner { padding: .8em 0 0; }
+  .site-title { flex-basis: 100%; padding: .1rem 1rem .65rem; font-size: 1.15em; }
+  .nav-links { flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); padding: .3rem .5rem; background: var(--navy); }
+  .nav-links a { margin: 0; padding: .6rem .25rem; color: rgba(255, 255, 255, .82); font-size: clamp(13px, 3.9vw, 15px); font-weight: 500; line-height: 1.2; text-align: center; white-space: nowrap; }
+  .nav-links a::before { left: 30%; width: 40%; bottom: .2rem; height: 2px; background: #fff; }
+  .nav-links a:hover, .nav-links a:active { color: #fff; }
+  .nav-links a[aria-current="page"] { color: #fff; font-weight: 700; }
   .nav-long { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav-links a::before, .section-nav a { transition: none; } }
