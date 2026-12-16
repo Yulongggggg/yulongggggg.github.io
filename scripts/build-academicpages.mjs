@@ -44,6 +44,20 @@ const galleries = {
       { figure: 'geouno-co2', width: 1100, height: 1268, label: 'CO₂ storage.', caption: 'Gas saturation and pressure build-up for four test cases (Supplementary Fig. 12).', alt: 'CO₂ storage forecasts for four test cases: spatial inputs, active layers, and reference, GeoUNO and difference maps of gas saturation and pressure build-up' },
     ],
   ],
+  bilayer: [
+    [
+      { figure: 'bilayer-setup', width: 1100, height: 560, label: 'Setup.', caption: 'Pressurized cavity in a bilayered medium: model setup and residual points (Fig. 2).', alt: 'Finite-element mesh of a quarter domain around a cavity with an inclined layer interface, and the residual points of the two layers' },
+      { figure: 'bilayer-pinn', width: 1100, height: 744, label: 'Method.', caption: 'A PINN with domain decomposition, with one sub-network for each layer (Fig. 7).', alt: 'Architecture of the physics-informed neural network: two sub-networks, one per layer, whose outputs are differentiated automatically and enter a common loss function' },
+      { figure: 'bilayer-results', width: 1100, height: 624, label: 'Results.', caption: 'Displacement and stress fields from finite elements and from the PINN, with their relative error (Fig. 8).', alt: 'Displacement and stress fields around the cavity: finite-element solution, PINN prediction and relative error for five components' },
+    ],
+  ],
+  belief: [
+    [
+      { figure: 'belief-workflow', width: 1100, height: 690, label: 'Workflow.', caption: 'Offline calibration, then online belief updates on each reasoning prefix.', alt: 'Sequential Bayesian Belief Tracking workflow: offline calibration of observation likelihoods and transitions, then online prefix-safe belief updates that drive actions such as early stopping' },
+      { figure: 'belief-evidence', width: 1100, height: 450, label: 'Evidence map.', caption: 'Ranking gains depend on the observation family; score filtering improves probability quality.', alt: 'Bar charts of AUROC gains by observation family and of Brier-score improvements over an exponential moving average, across benchmarks and models' },
+      { figure: 'belief-calibration', width: 1100, height: 563, label: 'Calibration vs ranking.', caption: 'Calibration and ranking gains separate across observation families.', alt: 'Scatter plot of Brier-score improvement against AUROC gap for each benchmark, showing cases with calibration gains but no ranking gain' },
+    ],
+  ],
   microtunnelling: [
     [
       { figure: 'microtunnelling-ants', width: 1100, height: 712, label: 'Concept.', caption: 'Ants dig a narrow tunnel first, then widen it in several passes (Fig. 1).', alt: 'Schematic of sequential excavation by harvester ants: a narrow tunnel is dug first and then widened in several passes' },
