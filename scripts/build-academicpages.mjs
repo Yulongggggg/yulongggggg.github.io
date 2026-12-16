@@ -151,6 +151,14 @@ const versionOf = async file => createHash('sha256').update(await readFile(path.
 const cssVersion = await versionOf('style.css');
 const jsVersion = await versionOf('main.js');
 const cvVersion = createHash('sha256').update(await readFile(path.join(root, 'assets/pdf/Yulong_Liu_CV.pdf'))).digest('hex').slice(0, 12);
+// Images get a content version as well, so a changed figure is never served from a browser cache under its old URL.
+const imageVersions = new Map();
+async function versionImages(html) {
+  for (const [, asset] of html.matchAll(/(?:src|href)="\/(assets\/img\/[^"?#]+)"/g)) {
+    if (!imageVersions.has(asset)) imageVersions.set(asset, createHash('sha256').update(await readFile(path.join(root, asset))).digest('hex').slice(0, 12));
+  }
+  return html.replace(/((?:src|href)="\/)(assets\/img\/[^"?#]+)"/g, (_, attr, asset) => `${attr}${asset}?v=${imageVersions.get(asset)}"`);
+}
 const description = 'Yulong Liu, Ph.D. candidate at Cornell University: scientific AI, computational geomechanics, and subsurface energy systems.';
 
 await rm(out, { recursive: true, force: true });
@@ -159,7 +167,7 @@ for (const page of pages) {
   let content = page.html ?? await read(page.file);
   content = content.replace('{{RECENT_NEWS}}', newsItems.join('\n')).replace('{{ALL_NEWS}}', newsItems.join('\n'));
   const nav = pages.filter(p => p.nav).map(p => `        <li><a href="${p.route}"${p === page ? ' aria-current="page"' : ''}>${escape(p.nav)}</a></li>`).join('\n');
-  const html = layout
+  const html = await versionImages(layout
     .replaceAll('{{TITLE}}', escape(page.route === '/' ? page.title : `${page.title} · Yulong Liu`))
     .replaceAll('{{DESCRIPTION}}', escape(description))
     .replaceAll('{{PATH}}', page.route)
@@ -168,7 +176,7 @@ for (const page of pages) {
     .replace('{{CONTENT}}', content)
     .replace('href="/style.css"', `href="/style.css?v=${cssVersion}"`)
     .replace('src="/main.js"', `src="/main.js?v=${jsVersion}"`)
-    .replaceAll('/assets/pdf/Yulong_Liu_CV.pdf', `/assets/pdf/Yulong_Liu_CV.pdf?v=${cvVersion}`);
+    .replaceAll('/assets/pdf/Yulong_Liu_CV.pdf', `/assets/pdf/Yulong_Liu_CV.pdf?v=${cvVersion}`));
   for (const [, asset] of html.matchAll(/(?:src|href)="\/(assets\/[^"?#]+)/g)) assets.add(asset);
   const dir = path.join(out, page.route);
   await mkdir(dir, { recursive: true });
