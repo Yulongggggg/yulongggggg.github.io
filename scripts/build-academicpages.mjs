@@ -31,8 +31,6 @@ const areas = [
   { id: 'geomechanics', title: 'Bio-Inspired Computational Mechanics', projects: [['microtunnelling', null]] },
 ];
 const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf']);
-// Maximum width (px) of a project's gallery rows, for projects whose figures should stay small.
-const galleryWidths = { microtunnelling: 700 };
 // Projects that show several whole figures above the summary box, in rows; the figures in a row are
 // scaled to the same height. width and height are the thumbnail's pixel size.
 const galleries = {
@@ -48,11 +46,9 @@ const galleries = {
   ],
   microtunnelling: [
     [
-      { figure: 'microtunnelling-ants', width: 1100, height: 712, label: 'Concept.', caption: 'Harvester ants first dig a narrow tunnel and then widen it in several passes (Fig. 1).', alt: 'Schematic of sequential excavation by harvester ants: a narrow tunnel is dug first and then widened in several passes' },
-      { figure: 'microtunnelling-plastic', width: 1100, height: 556, label: 'Simulation.', caption: 'Plastic zone around the tunnel after single-pass and staged excavation, from finite-element simulations (Fig. 8).', alt: 'Contours of plastic shear strain around the tunnel: a smooth crescent-shaped plastic zone after single-pass excavation and a fragmented one after staged excavation' },
-    ],
-    [
-      { figure: 'microtunnelling-stress', width: 1100, height: 346, label: 'Stress redistribution.', caption: 'Radial stress at the tunnel face at the start of each of the five excavation stages. Each pass cuts soil that earlier passes have already unloaded; Stage 1 is also the stress faced by single-pass excavation (Fig. 12).', alt: 'Five half-disc contour plots of radial stress at the tunnel face, one per excavation stage; the stress drops from about 15 kPa at stage 1 to near zero at stage 5' },
+      { figure: 'microtunnelling-ants', width: 1100, height: 712, label: 'Concept.', caption: 'Ants dig a narrow tunnel first, then widen it in several passes (Fig. 1).', alt: 'Schematic of sequential excavation by harvester ants: a narrow tunnel is dug first and then widened in several passes' },
+      { figure: 'microtunnelling-plastic', width: 1100, height: 556, label: 'Simulation.', caption: 'Plastic zone after single-pass and staged excavation (Fig. 8).', alt: 'Contours of plastic shear strain around the tunnel: a smooth crescent-shaped plastic zone after single-pass excavation and a fragmented one after staged excavation' },
+      { figure: 'microtunnelling-stress', width: 1100, height: 346, label: 'Stress redistribution.', caption: 'Radial stress at the tunnel face at the start of each of the five stages (Fig. 12).', alt: 'Five half-disc contour plots of radial stress at the tunnel face, one per excavation stage; the stress drops from about 15 kPa at stage 1 to near zero at stage 5' },
     ],
   ],
 };
@@ -65,8 +61,7 @@ function galleryHtml(p, rows) {
       assets.add(full); assets.add(thumb);
       return `<figure><a class="project-figure" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(f.label)} ${escape(f.caption)}"><img src="/${thumb}" alt="${escape(f.alt || p.alt)}" loading="lazy" width="${f.width}" height="${f.height}"></a><figcaption><strong>${escape(f.label)}</strong> ${escape(f.caption)}</figcaption></figure>`;
     }).join('');
-    const width = galleryWidths[p.id] ? `; max-width: ${galleryWidths[p.id]}px; margin-inline: auto` : '';
-    return `<div class="project-gallery" style="--cols: ${cols}${width}">${figures}</div>`;
+    return `<div class="project-gallery" style="--cols: ${cols}">${figures}</div>`;
   }).join('\n  ');
 }
 function projectHtml(id, figure) {
