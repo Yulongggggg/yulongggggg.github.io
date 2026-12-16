@@ -31,6 +31,8 @@ const areas = [
   { id: 'geomechanics', title: 'Bio-Inspired Computational Mechanics', projects: [['microtunnelling', null]] },
 ];
 const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf']);
+// Maximum width (px) of a project's gallery rows, for projects whose figures should stay small.
+const galleryWidths = { microtunnelling: 700 };
 // Projects that show several whole figures above the summary box, in rows; the figures in a row are
 // scaled to the same height. width and height are the thumbnail's pixel size.
 const galleries = {
@@ -52,13 +54,6 @@ const galleries = {
     [
       { figure: 'microtunnelling-stress', width: 1100, height: 346, label: 'Stress redistribution.', caption: 'Radial stress at the tunnel face at the start of each of the five excavation stages. Each pass cuts soil that earlier passes have already unloaded; Stage 1 is also the stress faced by single-pass excavation (Fig. 12).', alt: 'Five half-disc contour plots of radial stress at the tunnel face, one per excavation stage; the stress drops from about 15 kPa at stage 1 to near zero at stage 5' },
     ],
-    [
-      { figure: 'microtunnelling-wall', width: 1100, height: 890, label: 'Stress on the cavity wall.', caption: 'Radial stress along the outline to be excavated, before single-pass excavation and before each stage of staged excavation: later stages cut through soil at much lower stress (Fig. 13).', alt: 'Radial stress along the arc length of the excavation outline: up to 16 kPa before single-pass excavation, and below 5 kPa before stages 2 to 5 of staged excavation' },
-      { figure: 'microtunnelling-energy', width: 1100, height: 807, label: 'Energy savings.', caption: 'Excavation energy of staged versus single-pass excavation for each case, grouped by apparent cohesion c′ and depth-to-diameter ratio D/d. Points below the dotted line are cases where staged excavation needs less energy (Fig. 31).', alt: 'Scatter plots of staged versus single-pass excavation energy; low-cohesion cases at D/d = 6 and 10 fall well below the equivalence line' },
-    ],
-    [
-      { figure: 'microtunnelling-effort', width: 1100, height: 302, label: 'Excavation effort.', caption: 'Distributions of the total jacking force, face torque and energy demand over all simulated cases: staged excavation shifts all three toward lower values (Fig. 27).', alt: 'Probability density curves of total jacking force, face torque and energy demand for single-pass and staged excavation; the staged curves have more weight at low values' },
-    ],
   ],
 };
 function galleryHtml(p, rows) {
@@ -70,7 +65,8 @@ function galleryHtml(p, rows) {
       assets.add(full); assets.add(thumb);
       return `<figure><a class="project-figure" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(f.label)} ${escape(f.caption)}"><img src="/${thumb}" alt="${escape(f.alt || p.alt)}" loading="lazy" width="${f.width}" height="${f.height}"></a><figcaption><strong>${escape(f.label)}</strong> ${escape(f.caption)}</figcaption></figure>`;
     }).join('');
-    return `<div class="project-gallery" style="--cols: ${cols}">${figures}</div>`;
+    const width = galleryWidths[p.id] ? `; max-width: ${galleryWidths[p.id]}px; margin-inline: auto` : '';
+    return `<div class="project-gallery" style="--cols: ${cols}${width}">${figures}</div>`;
   }).join('\n  ');
 }
 function projectHtml(id, figure) {
