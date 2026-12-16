@@ -13,7 +13,7 @@
       "Neural operators",
       "CO₂ storage"
     ],
-    "summary": "GeoUNO is a joint neural operator that predicts cooling and pressure change in geothermal reservoirs: a shared encoder feeds separate temperature and pressure decoders, each built on 512 POD modes. A single differentiable model links ten-year ensemble forecasts to well design and to permeability inference from sparse observations. A separately trained GeoUNO forecasts gas saturation and pressure build-up for CO₂ storage.",
+    "summary": "GeoUNO is a joint neural operator that predicts cooling and pressure change in geothermal reservoirs: a shared encoder feeds separate temperature and pressure decoders, each built on 512 POD modes. A single differentiable model links ten-year ensemble forecasts to well design and to permeability inference from sparse observations. Across 24 reservoirs, combining local permeability measurements with 4.02 years of temperature and pressure observations reduces mean ten-year field RMSE by 45% for temperature and 97% for pressure relative to the geologic prior. A separately trained GeoUNO forecasts gas saturation and pressure build-up for CO₂ storage.",
     "links": [
       {
         "label": "Code",

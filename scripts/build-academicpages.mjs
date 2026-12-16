@@ -31,23 +31,31 @@ const areas = [
   { id: 'geomechanics', title: 'Computational Geomechanics', projects: [['microtunnelling', 'microtunnelling']] },
 ];
 const assets = new Set(['assets/pdf/Yulong_Liu_CV.pdf']);
-// Projects that show several whole figures side by side, scaled to the same height, above the summary box.
-// width and height are the thumbnail's pixel size.
+// Projects that show several whole figures above the summary box, in rows; the figures in a row are
+// scaled to the same height. width and height are the thumbnail's pixel size.
 const galleries = {
   geouno: [
-    { figure: 'geouno-geothermal', width: 1100, height: 829, caption: 'Geothermal reservoirs: the joint operator and its use for forecasting, well design and permeability inference (Fig. 1).' },
-    { figure: 'geouno-co2', width: 1100, height: 1268, caption: 'CO₂ storage: gas saturation and pressure build-up for four test cases (Supplementary Fig. 12).', alt: 'CO₂ storage forecasts for four test cases: spatial inputs, active layers, and reference, GeoUNO and difference maps of gas saturation and pressure build-up' },
+    [
+      { figure: 'geouno-geothermal', width: 1100, height: 829, label: 'Method.', caption: 'The joint operator and its use for forecasting, well design and permeability inference (Fig. 1).' },
+      { figure: 'geouno-forecast', width: 1100, height: 1094, label: 'Forecasts.', caption: 'Ten-year cooling forecasts compared with finite-element simulations, for scenarios from the 25th to the 90th error percentile of 532 test scenarios (Fig. 2).', alt: 'Cooling forecasts for four scenarios: permeability, finite-element ensemble mean, GeoUNO predictive mean, error and uncertainty maps, ten-year evolution of the median scenario, producer responses and thermal power' },
+    ],
+    [
+      { figure: 'geouno-inverse', width: 1100, height: 916, label: 'Inverse problem.', caption: 'Permeability, temperature and pressure inferred from sparse monitoring data with MAP, ES-MDA and NUTS, compared with the finite-element truth (Fig. 5).', alt: 'Permeability inference for one reservoir: geologic and conditioned priors, MAP, ES-MDA and NUTS estimates of permeability, temperature and pressure compared with the finite-element truth, with error ratios, computation times and errors after one to four years of monitoring across 24 reservoirs' },
+      { figure: 'geouno-co2', width: 1100, height: 1268, label: 'CO₂ storage.', caption: 'Gas saturation and pressure build-up for four test cases (Supplementary Fig. 12).', alt: 'CO₂ storage forecasts for four test cases: spatial inputs, active layers, and reference, GeoUNO and difference maps of gas saturation and pressure build-up' },
+    ],
   ],
 };
-function galleryHtml(p, items) {
-  const cols = items.map(f => `${(f.width / f.height).toFixed(3)}fr`).join(' ');
-  const figures = items.map(f => {
-    const full = `assets/img/research/${f.figure}.webp`;
-    const thumb = `assets/img/research/${f.figure}-thumb.webp`;
-    assets.add(full); assets.add(thumb);
-    return `<figure><a class="project-figure" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(f.caption)}"><img src="/${thumb}" alt="${escape(f.alt || p.alt)}" loading="lazy" width="${f.width}" height="${f.height}"></a><figcaption>${escape(f.caption)}</figcaption></figure>`;
-  }).join('');
-  return `<div class="project-gallery" style="--cols: ${cols}">${figures}</div>`;
+function galleryHtml(p, rows) {
+  return rows.map(items => {
+    const cols = items.map(f => `${(f.width / f.height).toFixed(3)}fr`).join(' ');
+    const figures = items.map(f => {
+      const full = `assets/img/research/${f.figure}.webp`;
+      const thumb = `assets/img/research/${f.figure}-thumb.webp`;
+      assets.add(full); assets.add(thumb);
+      return `<figure><a class="project-figure" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(f.label)} ${escape(f.caption)}"><img src="/${thumb}" alt="${escape(f.alt || p.alt)}" loading="lazy" width="${f.width}" height="${f.height}"></a><figcaption><strong>${escape(f.label)}</strong> ${escape(f.caption)}</figcaption></figure>`;
+    }).join('');
+    return `<div class="project-gallery" style="--cols: ${cols}">${figures}</div>`;
+  }).join('\n  ');
 }
 function projectHtml(id, figure) {
   const p = byId[id];

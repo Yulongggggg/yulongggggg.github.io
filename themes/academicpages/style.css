@@ -99,8 +99,8 @@ button { font: inherit; }
 .carousel-media { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 7; padding: 12px; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 3px 12px rgba(31, 78, 121, .16); cursor: zoom-in; }
 .carousel-media img { width: 100%; height: 100%; object-fit: contain; }
 .carousel-media--pair { gap: 14px; }
-.carousel-media--pair a { display: block; height: 100%; }
-.carousel-media--pair img { width: auto; height: 100%; }
+.carousel-media--pair a { display: block; flex: 0 1 auto; min-width: 0; height: 100%; }
+.carousel-media--pair img { width: 100%; height: 100%; object-fit: contain; }
 .carousel-caption { margin: .55em 0 0; color: var(--ink); font-size: .9em; line-height: 1.4; }
 .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: .7em; margin-top: .55em; }
 .carousel-button { width: 2.25em; height: 2.25em; padding: 0; border: 1px solid var(--navy); border-radius: 50%; background: #fff; color: var(--navy); line-height: 1; cursor: pointer; }
