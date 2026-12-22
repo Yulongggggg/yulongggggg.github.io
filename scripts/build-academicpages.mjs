@@ -18,11 +18,9 @@ const authorsHtml = p => escape(p.authors.replace(/\.$/, '')).replace('Yulong Li
 const linksHtml = links => links.map(l => `<a href="${escape(l.url)}">[${escape(l.label)}]</a>`).join(' ');
 
 // Research page: projects grouped by primary focus.
-const extraLinks = { belief: [{ label: 'Code', url: 'https://github.com/HaningZS/Bayesian-Belief-Tracking' }] };
 const summaries = {
   bilayer: 'A physics-informed neural network surrogate for stress and displacement around pressurized cavities in homogeneous and bilayered elastic media. It combines the governing equations with finite-element data and runs up to 160 times faster than finite-element simulation.',
   microtunnelling: 'Harvester ants dig a narrow tunnel first and then widen it in several passes. This study tests whether such staged excavation helps microtunnelling. 2D finite-element simulations of 10 cm unsupported tunnels in moist sand, over 648 combinations of soil parameters and depth-to-diameter ratios (D/d), compare five-stage excavation with a single pass. Fractal dimensions and Minkowski functionals show that staged excavation produces more complex, fragmented plastic zones, while stress redistributes and arches around the tunnel face. Stresses from the simulations give the jacking force, face torque and energy needed to excavate the tunnel. In low-cohesion sand (c′ = 1 kPa), staged excavation reduces the excavation energy by 37% on average at D/d = 6 and by 53% at D/d = 10, with similar savings in jacking force (34% and 50%) and face torque (40% and 56%).',
-  belief: 'Sequential Bayesian Belief Tracking updates, during generation, the probability that a long reasoning trace will end in a correct answer. Scalar scores mainly improve calibration, while structure-aware prefix signals are needed to improve ranking.',
 };
 const areas = [
   { id: 'geothermal', title: 'Neural Operators for Geothermal Energy and Multiphase Flow', projects: [['geouno', null], ['operator', 'geothermal-operator']] },
@@ -31,7 +29,7 @@ const areas = [
     alt: 'Digital twin forecast compared with simulation',
   } },
   { id: 'rock-mechanics', title: 'Physics-Informed Neural Networks for Mechanical Problems', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
-  { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine'], ['belief', null]] },
+  { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine']] },
   { id: 'geomechanics', title: 'Bio-Inspired Computational Mechanics', projects: [['microtunnelling', null]] },
 ];
 // og-cover.jpg is the link-preview image (og:image in layout.html), which no src or href refers to.
@@ -85,7 +83,7 @@ function projectHtml(id, figure) {
   if (!summary) throw new Error(`Missing research summary: ${id}`);
   const head = `<h3>${escape(p.title)}</h3>
   <p class="project-meta">${authorsHtml(p)}. <em>${escape(p.venue)}</em>.</p>`;
-  const box = `<div class="project-box"><p>${escape(summary)}</p><div class="project-links">${linksHtml([...p.links, ...(extraLinks[id] || [])])}</div></div>`;
+  const box = `<div class="project-box"><p>${escape(summary)}</p><div class="project-links">${linksHtml(p.links)}</div></div>`;
   if (galleries[id]) return `<article class="project">
   ${head}
   ${galleryHtml(p, galleries[id])}

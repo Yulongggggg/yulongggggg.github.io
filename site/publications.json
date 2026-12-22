@@ -165,29 +165,5 @@
     "imageHeight": 1500,
     "imageSource": "https://github.com/Yulongggggg/yulongggggg.github.io/blob/a04c4ae/assets/pdf/1-s2.0-S0886779826000593-main.pdf",
     "pdfFile": "assets/pdf/1-s2.0-S0886779826000593-main.pdf"
-  },
-  {
-    "id": "belief",
-    "category": "preprint",
-    "title": "Prefix-Safe Bayesian Belief Tracking for LLM Reasoning Reliability: Separating Calibration from Ranking",
-    "authors": "Zhenghan Song, Yunyi Li, Yulong Liu (corresponding author)",
-    "venue": "Under review at ACL ARR 2026",
-    "image": "assets/img/paper-pages/belief.png",
-    "alt": "First page of Prefix-Safe Bayesian Belief Tracking for LLM Reasoning Reliability: Separating Calibration from Ranking",
-    "links": [
-      {
-        "label": "arXiv",
-        "url": "https://arxiv.org/abs/2605.27712",
-        "color": "red"
-      },
-      {
-        "label": "PDF",
-        "url": "https://arxiv.org/pdf/2605.27712"
-      }
-    ],
-    "imageType": "paper-page",
-    "imageWidth": 1061,
-    "imageHeight": 1500,
-    "imageSource": "https://arxiv.org/pdf/2605.27712"
   }
 ]
