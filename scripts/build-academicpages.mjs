@@ -23,13 +23,13 @@ const summaries = {
   microtunnelling: 'Harvester ants dig a narrow tunnel first and then widen it in several passes. This study tests whether such staged excavation helps microtunnelling. 2D finite-element simulations of 10 cm unsupported tunnels in moist sand, over 648 combinations of soil parameters and depth-to-diameter ratios (D/d), compare five-stage excavation with a single pass. Fractal dimensions and Minkowski functionals show that staged excavation produces more complex, fragmented plastic zones, while stress redistributes and arches around the tunnel face. Stresses from the simulations give the jacking force, face torque and energy needed to excavate the tunnel. In low-cohesion sand (c′ = 1 kPa), staged excavation reduces the excavation energy by 37% on average at D/d = 6 and by 53% at D/d = 10, with similar savings in jacking force (34% and 50%) and face torque (40% and 56%).',
 };
 const areas = [
-  { id: 'geothermal', title: 'Neural Operators for Geothermal Energy and Multiphase Flow', projects: [['geouno', null], ['operator', 'geothermal-operator']] },
+  { id: 'geothermal', title: 'Neural Operators for Geothermal Energy and Multiphase Flow', projects: [['geouno', null], ['operator', 'geothermal-operator', 'Temperature fields for six fracture networks: fracture maps, DeepONet predictions and finite-element reference solutions']] },
   { id: 'digital-twin', title: 'Digital Twins for Geothermal Reservoirs', direction: {
     figure: 'digital-twin-forecast',
     alt: 'Digital twin forecast compared with simulation',
   } },
-  { id: 'rock-mechanics', title: 'Physics-Informed Neural Networks for Mechanical Problems', projects: [['pinn', 'pinn-cavity'], ['bilayer', null]] },
-  { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'pde-refine']] },
+  { id: 'rock-mechanics', title: 'Physics-Informed Neural Networks for Mechanical Problems', projects: [['pinn', 'pinn-cavity', 'Displacement and stress fields around a pressurized cavity: neural network prediction, finite-element solution and error'], ['bilayer', null]] },
+  { id: 'reliable-ai', title: 'Reliable AI for Scientific Computing', projects: [['intent', 'simulation-verifier', 'Verifier workflow: PDE extraction, spec-guided synthesis, PDE reconstruction and three-state checks of MOOSE code, with a violation report fed back for repair']] },
   { id: 'geomechanics', title: 'Bio-Inspired Computational Mechanics', projects: [['microtunnelling', null]] },
 ];
 // og-cover.jpg is the link-preview image (og:image in layout.html), which no src or href refers to.
@@ -76,7 +76,7 @@ function directionHtml({ figure, alt }) {
   <a class="project-figure project-figure--solo" href="/${full}" data-figure aria-label="Enlarge figure"><img src="/${thumb}" alt="${escape(alt)}" loading="lazy"></a>
 </article>`;
 }
-function projectHtml(id, figure) {
+function projectHtml(id, figure, figureAlt) {
   const p = byId[id];
   if (!p) throw new Error(`Unknown paper id in research page: ${id}`);
   const summary = p.summary || summaries[id];
@@ -95,14 +95,14 @@ function projectHtml(id, figure) {
   return `<article class="project">
   ${head}
   <div class="project-row">
-    <a class="project-figure${figure ? '' : ' project-figure--page'}" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(p.title)}"><img src="/${thumb}" alt="${escape(p.alt)}" loading="lazy"${figure ? '' : ` width="${p.imageWidth}" height="${p.imageHeight}"`}></a>
+    <a class="project-figure${figure ? '' : ' project-figure--page'}" href="/${full}" data-figure aria-label="Enlarge figure: ${escape(p.title)}"><img src="/${thumb}" alt="${escape(figure ? figureAlt : p.alt)}" loading="lazy"${figure ? '' : ` width="${p.imageWidth}" height="${p.imageHeight}"`}></a>
     ${box}
   </div>
 </article>`;
 }
 const research = `<p>This page gives an overview of my research in scientific AI, computational geomechanics, and subsurface energy systems. Use the buttons below to jump to projects by their primary focus; select a figure to enlarge it.</p>
 <nav class="section-nav" aria-label="Research sections">${areas.map(a => `<a href="#${a.id}">${escape(a.title)}</a>`).join('')}</nav>
-${areas.map(a => `<h2 class="research-area" id="${a.id}">${escape(a.title)}</h2>\n${a.direction ? directionHtml(a.direction) : a.projects.map(([id, fig]) => projectHtml(id, fig)).join('\n<hr class="project-sep">\n')}`).join('\n')}`;
+${areas.map(a => `<h2 class="research-area" id="${a.id}">${escape(a.title)}</h2>\n${a.direction ? directionHtml(a.direction) : a.projects.map(([id, fig, alt]) => projectHtml(id, fig, alt)).join('\n<hr class="project-sep">\n')}`).join('\n')}`;
 
 // Publications page.
 const pubGroups = [['Refereed Journal Articles', 'journal'], ['Conference Proceedings', 'conference'], ['Preprints and Manuscripts', 'preprint']];

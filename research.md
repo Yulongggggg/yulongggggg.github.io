@@ -25,7 +25,7 @@ description: My research connects high-fidelity mechanics with scientific machin
   </div>
   <div class="area">
     <h3>Reliable AI for simulation</h3>
-    <p>PDE-grounded verification and LLM-based systems that reason about physical intent, not just syntactically valid simulation code.</p>
+    <p>Verifying the equations that simulation code encodes, and LLM-based systems that reason about physical intent, not just syntactically valid simulation code.</p>
   </div>
 </section>
 
@@ -57,7 +57,7 @@ description: My research connects high-fidelity mechanics with scientific machin
     <article class="project-row">
       <div>
         <p class="project-kind">LLMs for science</p>
-        <h3>PDE-grounded intent verification</h3>
+        <h3>Verifying what LLM-generated simulation code encodes</h3>
         <p>Checking whether LLM-generated multiphysics code solves the intended physical problem rather than merely running.</p>
       </div>
       <figure><img src="{{ '/assets/img/research-results/temp-fig1-1.png' | relative_url }}" alt="Workflow figure for physics verification research." loading="lazy"></figure>

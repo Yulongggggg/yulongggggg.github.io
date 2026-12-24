@@ -25,7 +25,7 @@ description: Cornell Ph.D. candidate working across computational geomechanics, 
     <p class="intro-role">Earth and Atmospheric Sciences · Cornell University</p>
     <p class="intro-advisor">Minors in Computer Science and Scientific Computing · Advised by <a href="https://arsonlab.engineering.cornell.edu/" target="_blank" rel="noreferrer">Chloé Arson</a></p>
     <p class="intro-bio">
-      I work at the intersection of computational geomechanics, poromechanics, reservoir simulation, and scientific machine learning. My research combines coupled multiphysics simulation of subsurface and reservoir systems with physics-informed neural networks, operator learning, and PDE-grounded verification of LLM-generated simulation code.
+      I work at the intersection of computational geomechanics, poromechanics, reservoir simulation, and scientific machine learning. My research combines coupled multiphysics simulation of subsurface and reservoir systems with physics-informed neural networks, operator learning, and verification of LLM-generated simulation code.
     </p>
     <p class="intro-links">
       <a href="mailto:yl3825@cornell.edu">Email</a>
@@ -57,7 +57,7 @@ description: Cornell Ph.D. candidate working across computational geomechanics, 
     </div>
     <div class="interest">
       <h3>Reliable AI for simulation</h3>
-      <p>PDE-grounded verification and LLM-based systems that reason about physical intent, not just syntactically valid simulation code.</p>
+      <p>Verifying the equations that simulation code encodes, and LLM-based systems that reason about physical intent, not just syntactically valid simulation code.</p>
     </div>
   </div>
   <a class="text-route" href="{{ '/research/' | relative_url }}">Full research overview</a>
