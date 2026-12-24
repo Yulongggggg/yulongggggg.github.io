@@ -74,7 +74,7 @@ description: Cornell Ph.D. candidate working across computational geomechanics, 
       <p class="home-pub-venue">Rock Mechanics and Rock Engineering, 2026<span class="venue-tag venue-tag--journal">Journal</span></p>
     </li>
     <li class="home-pub">
-      <h3><a href="https://arxiv.org/abs/2605.09360" target="_blank" rel="noreferrer">Your Simulation Runs but Solves the Wrong Physics: PDE-Grounded Intent Verification for LLM-Generated Multiphysics Simulation Code</a></h3>
+      <h3><a href="https://arxiv.org/abs/2605.09360" target="_blank" rel="noreferrer">Your Simulation Runs but Solves the Wrong Physics: Verifying What LLM-Generated Simulation Code Encodes</a></h3>
       <p class="home-pub-authors"><strong>Yulong Liu</strong>, Zhenghan Song, et al.</p>
       <p class="home-pub-venue">arXiv preprint · under review at NeurIPS 2026<span class="venue-tag">Preprint</span></p>
     </li>

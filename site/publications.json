@@ -64,11 +64,11 @@
     "id": "intent",
     "category": "preprint",
     "selected": true,
-    "title": "Your Simulation Runs but Solves the Wrong Physics: PDE-Grounded Intent Verification for LLM-Generated Multiphysics Simulation Code",
+    "title": "Your Simulation Runs but Solves the Wrong Physics: Verifying What LLM-Generated Simulation Code Encodes",
     "authors": "Yulong Liu (co-first and corresponding author), Zhenghan Song (co-first author), et al.",
     "venue": "arXiv preprint · Under review at CVPR 2027",
     "image": "assets/img/paper-pages/intent.png",
-    "alt": "First page of Your Simulation Runs but Solves the Wrong Physics: PDE-Grounded Intent Verification for LLM-Generated Multiphysics Simulation Code",
+    "alt": "First page of Your Simulation Runs but Solves the Wrong Physics: Verifying What LLM-Generated Simulation Code Encodes",
     "ribbon": "Preprint",
     "ribbonColor": "muted",
     "tags": [
@@ -88,8 +88,8 @@
       }
     ],
     "imageType": "paper-page",
-    "imageWidth": 1160,
-    "imageHeight": 1500,
+    "imageWidth": 1156,
+    "imageHeight": 1496,
     "imageSource": "https://arxiv.org/pdf/2605.09360"
   },
   {
