@@ -16,12 +16,12 @@ description: Journal, conference, preprint, and thesis publications aligned with
     </div>
     <div class="pub-main">
       <figure class="pub-preview">
-        <img src="{{ '/assets/img/pub-covers/intent-neurips.svg' | relative_url }}" alt="Title-page style preview for the NeurIPS paper.">
+        <img src="{{ '/assets/img/pub-covers/intent-neurips.svg' | relative_url }}" alt="Title-page style preview of the preprint.">
       </figure>
       <div class="pub-copy">
         <h3 class="pub-title">Your Simulation Runs but Solves the Wrong Physics: Verifying What LLM-Generated Simulation Code Encodes</h3>
         <p class="pub-authors"><strong class="author-highlight">Yulong Liu</strong><span class="inline-note">(co-first author, corresponding author)</span>, Zhenghan Song, et al.</p>
-        <p class="pub-venue">arXiv preprint; under review at NeurIPS 2026</p>
+        <p class="pub-venue">arXiv preprint; under review at CVPR 2027</p>
         <a class="text-link" href="https://arxiv.org/abs/2605.09360" target="_blank" rel="noreferrer">arXiv</a>
       </div>
     </div>
